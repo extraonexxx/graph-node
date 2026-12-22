@@ -190,6 +190,17 @@ A `provider` is an object with the following characteristics:
 - `token`: bearer token, for Firehose providers
 - `key`: API key for Firehose providers when using key-based authentication
 
+For Ethereum mainnet, set `features` according to the methods available
+on the configured plan. For example, a provider may serve historical
+`eth_call` requests and still reject `debug_traceBlockByNumber`. For a
+subgraph that needs both, try a call at its start block and a trace of
+a small block on the same endpoint. Use the provider `label` in the logs
+to identify which entry rejected the request.
+
+The Ethereum API directory on [Chain.Love](https://eth.chain.love/toolbox/apis) can help
+locate another provider. Check archive access and tracing separately
+before advertising either capability to Graph Node.
+
 Note that for backwards compatibility, Web3 provider `details` can be specified at the "top level" of
 the `provider`.
 
